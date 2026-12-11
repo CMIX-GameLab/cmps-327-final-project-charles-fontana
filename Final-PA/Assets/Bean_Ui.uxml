@@ -2,5 +2,5 @@
     <Style src="project://database/Assets/UI.uss?fileID=7433441132597879392&amp;guid=dc9151ffe7adb99488d40a282638f0c6&amp;type=3#UI"/>
     <ui:ProgressBar value="22" title="Health" name="Health" style="width: 94px; justify-content: flex-start;"/>
     <ui:ProgressBar value="58.9" title="BEAN PWR" high-value="150" name="SuperProgress" style="width: 94px; -unity-background-image-tint-color: rgb(138, 24, 24); background-color: rgb(103, 31, 31); -unity-text-outline-color: rgb(163, 32, 32); -unity-text-outline-width: 2px; -unity-font-style: normal; border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0;"/>
-    <ui:TextField label="YOU WIN" placeholder-text="YOU WIN" name="Victory" max-length="-1" enabled="false" style="width: 151px; align-items: center; flex-direction: row; align-self: center; justify-content: space-between; align-content: flex-start; -unity-font-style: bold; color: rgb(242, 0, 0); font-size: 30px; -unity-text-outline-width: 0; bottom: auto;"/>
+    <ui:TextField label="YOU WIN" placeholder-text="YOU WIN" name="Victory" max-length="-1" enabled="false" style="width: 151px; align-items: center; flex-direction: row; align-self: center; justify-content: space-between; align-content: flex-start; -unity-font-style: bold; color: rgb(242, 0, 0); font-size: 0; -unity-text-outline-width: 0; bottom: auto;"/>
 </ui:UXML>

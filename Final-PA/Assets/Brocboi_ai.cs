@@ -36,6 +36,7 @@ public class Brocboi_ai : MonoBehaviour
         Collider[] hit = Physics.OverlapSphere(parent.transform.position, radius, LayerMask);
         if (hit.Length > 0)
         {
+            
             test = true;
             player = hit[0].GetComponent<Playermovement>().transform;
 
