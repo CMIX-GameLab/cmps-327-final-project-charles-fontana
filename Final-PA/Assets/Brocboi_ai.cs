@@ -9,7 +9,7 @@ public class Brocboi_ai : MonoBehaviour
     public float maxSpeed = 5, rotateSpeed = 5;
     public float maxForce = 4, preferredRange = 5;
     public float atkSpeed = 2f, speed_of_attack = 8f;
-    float timeTillAtk = 5.0f;
+    float timeTillAtk = 3.0f;
     public Transform player = Playermovement.PM.transform;
     public bool hurt = false;
     public float radius = 50;
@@ -46,13 +46,6 @@ public class Brocboi_ai : MonoBehaviour
 
                     direction = (player.transform.position - transform.position).normalized;
 
-                    desired = (player.position - transform.position).normalized * maxSpeed;
-                    steering = Vector3.ClampMagnitude(desired - velocity, maxForce); // desired - velocity = steering BUT if this would be bigger than maxForce, set to maxForce
-                    acceleration = steering;
-
-                    velocity = velocity + acceleration * Time.deltaTime;
-                    position = position + velocity * Time.deltaTime;
-                    transform.position = position;
                     transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(direction), rotateSpeed * Time.deltaTime);
                 }
                 else

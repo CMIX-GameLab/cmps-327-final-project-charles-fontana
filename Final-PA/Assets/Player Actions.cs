@@ -6,7 +6,7 @@ public class PlayerActions : MonoBehaviour
     private Animator anim;
     public GameObject hitbox;
     private bool moving = false;
-    private bool light = false;
+    private bool light = false, super = false;
     private bool heavy = false;
     private bool timerToggle = false;
     private float Timer = 0;
@@ -14,10 +14,11 @@ public class PlayerActions : MonoBehaviour
     public float moveSpeed = 5;
     public Vector2 movement;
     public static PlayerActions PA;
-    public float SuperMeter = 0;
+    public float SuperMeter = 0, hp = 100, maxHp = 100;
+    public int superAttack = 0;
 
     Rigidbody rb;
-    InputAction moveAction, jumpAction, lightAtk, heavyAtk, superAtk;
+    InputAction moveAction, jumpAction, lightAtk, heavyAtk, superAtk, dashAction;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -27,6 +28,7 @@ public class PlayerActions : MonoBehaviour
         lightAtk = InputSystem.actions.FindAction("Light Attack");
         heavyAtk = InputSystem.actions.FindAction("Heavy Attack");
         superAtk = InputSystem.actions.FindAction("Super Move");
+        dashAction = InputSystem.actions.FindAction("Dodge");
 
         anim = GetComponent<Animator>();
     }
@@ -44,6 +46,12 @@ public class PlayerActions : MonoBehaviour
         {
             heavy = true;
             endLag = 0.2f;
+        }
+        if (superAtk.triggered) {
+            super = true;
+        }
+        if(dashAction.triggered) { 
+        
         }
     }
     private void FixedUpdate()
@@ -86,6 +94,26 @@ public class PlayerActions : MonoBehaviour
             heavy = false;
         }
         
+        if (super)
+        {
+            if (SuperMeter > 100)
+            {
+                //SuperMeter -= 100;
+                //anim.SetTrigger("Super Duper Super");
+            }
+            else if (SuperMeter > 75)
+            {
+                SuperMeter -= 75;
+                anim.SetTrigger("Duper Super");
+            }
+            else if (SuperMeter > 50)
+            {
+                //SuperMeter -= 50;
+                //anim.SetTrigger("Super");
+            }
+            super = false;
+        }
+        
     }
 
     void freezeAnimation()
@@ -112,4 +140,5 @@ public class PlayerActions : MonoBehaviour
             hitbox.SetActive (false);
         }
     }
+    
 }

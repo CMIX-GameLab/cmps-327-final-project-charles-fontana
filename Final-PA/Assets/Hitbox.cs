@@ -5,6 +5,8 @@ public class Hitbox : MonoBehaviour
     public LayerMask mask;
     public float radius = 1f;
     public float dmg = 1f;
+    public PlayerActions player;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -23,7 +25,7 @@ public class Hitbox : MonoBehaviour
 
             gameObject.SetActive(false);
 
-            PlayerActions.PA.SuperMeter += dmg;
+            player.SuperMeter += dmg;
         }
         else
         {

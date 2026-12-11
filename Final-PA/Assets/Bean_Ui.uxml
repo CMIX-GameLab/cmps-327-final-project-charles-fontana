@@ -1,0 +1,5 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI.uss?fileID=7433441132597879392&amp;guid=dc9151ffe7adb99488d40a282638f0c6&amp;type=3#UI"/>
+    <ui:ProgressBar value="22" title="Health" name="Health" style="width: 94px; justify-content: flex-start;"/>
+    <ui:ProgressBar value="58.9" title="BEAN PWR" high-value="150" name="SuperProgress" style="width: 94px; -unity-background-image-tint-color: rgb(138, 24, 24); background-color: rgb(103, 31, 31); -unity-text-outline-color: rgb(163, 32, 32); -unity-text-outline-width: 2px; -unity-font-style: normal; border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0;"/>
+</ui:UXML>

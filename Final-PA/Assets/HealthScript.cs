@@ -2,15 +2,19 @@ using UnityEngine;
 
 public class HealthScript : MonoBehaviour
 {
+    public static HealthScript HS;
     public float health = 50f;
     public float stagger = 0;
     public float hitStun = 0;
     public float breakpoint = 8;
     private Animator anim;
+    public PlayerActions player;
+
 
     public void Start()
     {
         anim = GetComponent<Animator>();
+        player.hp = health;
     }
 
     public void FixedUpdate()
@@ -44,5 +48,6 @@ public class HealthScript : MonoBehaviour
             if (stagger == 0) { gameObject.SetActive(false); } 
 
         }
+        player.hp = health;
     }
 }
