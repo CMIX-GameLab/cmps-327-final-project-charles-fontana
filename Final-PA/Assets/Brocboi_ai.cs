@@ -11,6 +11,7 @@ public class Brocboi_ai : MonoBehaviour
     public float atkSpeed = 2f, speed_of_attack = 8f;
     float timeTillAtk = 3.0f;
     public Transform player;
+    public Melee_Move parent;
     public bool hurt = false, freeze = false, test = false;
     public float radius = 50;
     public LayerMask LayerMask;
@@ -32,7 +33,7 @@ public class Brocboi_ai : MonoBehaviour
         print("real");
         if (HealthScript.HS.death) { gameObject.SetActive(false); }
 
-        Collider[] hit = Physics.OverlapSphere(transform.position, radius, LayerMask);
+        Collider[] hit = Physics.OverlapSphere(parent.transform.position, radius, LayerMask);
         if (hit.Length > 0)
         {
             test = true;
@@ -42,30 +43,30 @@ public class Brocboi_ai : MonoBehaviour
 
         if (!hurt)
         {
-            if (player != null)
-            {
+            //if (player != null)
+            //{
                 test = true;
                 print("player found");
-                if ((transform.position - player.transform.position).magnitude > preferredRange)
+                if (parent.distance > preferredRange)
                 {
                     print("move should be true");
                     
                     anima.SetBool("Moving", true);
 
-                    direction = (player.transform.position - transform.position).normalized;
+                    //direction = (player.transform.position - transform.position).normalized;
 
-                    transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(Vector3.ProjectOnPlane(player.transform.position - transform.position, Vector3.up)), rotateSpeed * Time.deltaTime);
+                    //transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(Vector3.ProjectOnPlane(player.transform.position - transform.position, Vector3.up)), rotateSpeed * Time.deltaTime);
                 }
                 else
                 {
                     print("move should be false");
                     anima.SetBool("Moving", false);
 
-                    direction = (player.transform.position - transform.position).normalized;
-                    transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(Vector3.ProjectOnPlane(player.transform.position - transform.position, Vector3.up)), rotateSpeed * Time.deltaTime);
+                    //direction = (player.transform.position - transform.position).normalized;
+                   // transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(Vector3.ProjectOnPlane(player.transform.position - transform.position, Vector3.up)), rotateSpeed * Time.deltaTime);
 
                 }
-                if ((transform.position - player.transform.position).magnitude <= preferredRange)
+                if (parent.distance <= preferredRange)
                 {
                     timeTillAtk -= Time.deltaTime;
                 }
@@ -81,7 +82,7 @@ public class Brocboi_ai : MonoBehaviour
                 print("no player for broc_AI");
             }
             
-        }
+      //  }
         
     }
 }

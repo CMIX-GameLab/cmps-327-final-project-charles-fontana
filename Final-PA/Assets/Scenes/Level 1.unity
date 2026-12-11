@@ -659,6 +659,10 @@ PrefabInstance:
       propertyPath: enem
       value: 
       objectReference: {fileID: 281229715}
+    - target: {fileID: 8632884405290663777, guid: f1ba8513cf46d774d864353d82cd17d1, type: 3}
+      propertyPath: parent
+      value: 
+      objectReference: {fileID: 281229719}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -675,6 +679,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b9ec7b5aef525554aa978f88f23a0a39, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Melee_Move
+--- !u!4 &281229719 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4836798088952930211, guid: f1ba8513cf46d774d864353d82cd17d1, type: 3}
+  m_PrefabInstance: {fileID: 281229714}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &294431553
 GameObject:
   m_ObjectHideFlags: 0
@@ -838,6 +847,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 183430468430043753, guid: aa84136cef73e584a81e63e4f6b6373d, type: 3}
+      propertyPath: SuperMeter
+      value: 100
+      objectReference: {fileID: 0}
     - target: {fileID: 183430468430043753, guid: aa84136cef73e584a81e63e4f6b6373d, type: 3}
       propertyPath: mask.m_Bits
       value: 256
@@ -1677,6 +1690,10 @@ PrefabInstance:
       propertyPath: enem
       value: 
       objectReference: {fileID: 845729201}
+    - target: {fileID: 8632884405290663777, guid: f1ba8513cf46d774d864353d82cd17d1, type: 3}
+      propertyPath: parent
+      value: 
+      objectReference: {fileID: 1106375150}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1749,6 +1766,10 @@ PrefabInstance:
       propertyPath: enem
       value: 
       objectReference: {fileID: 911882233}
+    - target: {fileID: 8632884405290663777, guid: f1ba8513cf46d774d864353d82cd17d1, type: 3}
+      propertyPath: parent
+      value: 
+      objectReference: {fileID: 911882237}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1765,6 +1786,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b9ec7b5aef525554aa978f88f23a0a39, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Melee_Move
+--- !u!4 &911882237 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4836798088952930211, guid: f1ba8513cf46d774d864353d82cd17d1, type: 3}
+  m_PrefabInstance: {fileID: 911882232}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &941424775
 GameObject:
   m_ObjectHideFlags: 0
@@ -1958,6 +1984,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1063032585}
     - target: {fileID: 8632884405290663777, guid: f1ba8513cf46d774d864353d82cd17d1, type: 3}
+      propertyPath: parent
+      value: 
+      objectReference: {fileID: 1063032585}
+    - target: {fileID: 8632884405290663777, guid: f1ba8513cf46d774d864353d82cd17d1, type: 3}
       propertyPath: player
       value: 
       objectReference: {fileID: 952660219}
@@ -1979,6 +2009,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b9ec7b5aef525554aa978f88f23a0a39, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Melee_Move
+--- !u!4 &1106375150 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4836798088952930211, guid: f1ba8513cf46d774d864353d82cd17d1, type: 3}
+  m_PrefabInstance: {fileID: 845729200}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1246412116
 GameObject:
   m_ObjectHideFlags: 0
@@ -2147,6 +2182,10 @@ PrefabInstance:
       propertyPath: enem
       value: 
       objectReference: {fileID: 1339887200}
+    - target: {fileID: 8632884405290663777, guid: f1ba8513cf46d774d864353d82cd17d1, type: 3}
+      propertyPath: parent
+      value: 
+      objectReference: {fileID: 1339887204}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2163,6 +2202,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b9ec7b5aef525554aa978f88f23a0a39, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Melee_Move
+--- !u!4 &1339887204 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4836798088952930211, guid: f1ba8513cf46d774d864353d82cd17d1, type: 3}
+  m_PrefabInstance: {fileID: 1339887199}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1343799197
 GameObject:
   m_ObjectHideFlags: 0
@@ -3255,6 +3299,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Make_Ui
   player: {fileID: 274731663}
+  Win_con: 0
 --- !u!1 &1841924909
 GameObject:
   m_ObjectHideFlags: 0

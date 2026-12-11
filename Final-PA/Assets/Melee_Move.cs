@@ -13,6 +13,8 @@ public class Melee_Move : MonoBehaviour
     public LayerMask LayerMask;
     public float avoiddist = 3;
     public bool freeze = false, dead = false;
+    public float distance = 0;
+    public Make_Ui ui;
     Rigidbody rb;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -27,7 +29,8 @@ public class Melee_Move : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
-        if (dead) { gameObject.SetActive(false); return; }
+        
+        if (dead) { ui.Win_con += 1; gameObject.SetActive(false); return; }
         Collider[] hits = Physics.OverlapSphere(transform.position, radius, LayerMask);
         if (hits.Length > 0)
         {
@@ -37,6 +40,7 @@ public class Melee_Move : MonoBehaviour
         }
 
         if (player != null || !freeze) {
+            distance = (transform.position - player.transform.position).magnitude;
             if ((transform.position - player.transform.position).magnitude > preferredRange)
             {
 
