@@ -7,7 +7,7 @@ public class PlayerActions : MonoBehaviour
     private Animator anim;
     public GameObject hitbox;
     private bool moving = false;
-    private bool light = false, super = false;
+    private bool lighta = false, super = false;
     private bool heavy = false;
     private bool timerToggle = false;
     private float Timer = 0;
@@ -42,7 +42,7 @@ public class PlayerActions : MonoBehaviour
         movement = moveAction.ReadValue<Vector2>();
         if (lightAtk.triggered)
         {
-            light = true;
+            lighta = true;
             endLag = .1f;
         }
         if (heavyAtk.triggered)
@@ -84,10 +84,10 @@ public class PlayerActions : MonoBehaviour
         }
 
         anim.SetBool("moving", moving);
-        if (light) { 
+        if (lighta) { 
             anim.SetTrigger("Light attack");
             endLag = 10;
-            light = false;
+            lighta = false;
             heavy = false;
         }
         

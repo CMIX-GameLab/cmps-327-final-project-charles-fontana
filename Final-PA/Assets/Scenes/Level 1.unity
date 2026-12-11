@@ -204,7 +204,7 @@ AudioListener:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 80942669}
-  m_Enabled: 1
+  m_Enabled: 0
 --- !u!20 &80942673
 Camera:
   m_ObjectHideFlags: 0
@@ -212,7 +212,7 @@ Camera:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 80942669}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
   m_ClearFlags: 1
   m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
@@ -247,7 +247,7 @@ Camera:
     m_Bits: 4294967295
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
-  m_TargetDisplay: 1
+  m_TargetDisplay: 0
   m_TargetEye: 3
   m_HDR: 1
   m_AllowMSAA: 1
@@ -862,6 +862,10 @@ PrefabInstance:
     - target: {fileID: 2183143650478398478, guid: aa84136cef73e584a81e63e4f6b6373d, type: 3}
       propertyPath: m_LocalPosition.z
       value: 0.55
+      objectReference: {fileID: 0}
+    - target: {fileID: 2818451229413581430, guid: aa84136cef73e584a81e63e4f6b6373d, type: 3}
+      propertyPath: m_Time
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 2818451229413581430, guid: aa84136cef73e584a81e63e4f6b6373d, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -1904,7 +1908,13 @@ PrefabInstance:
       propertyPath: m_Name
       value: Brocboi
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    - target: {fileID: 8632884405290663777, guid: f1ba8513cf46d774d864353d82cd17d1, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 952660219}
+    m_RemovedComponents:
+    - {fileID: 1909850318166991731, guid: f1ba8513cf46d774d864353d82cd17d1, type: 3}
+    - {fileID: 7039571507873833391, guid: f1ba8513cf46d774d864353d82cd17d1, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
