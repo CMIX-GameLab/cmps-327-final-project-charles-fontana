@@ -823,6 +823,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 183430468430043753, guid: aa84136cef73e584a81e63e4f6b6373d, type: 3}
+      propertyPath: mask.m_Bits
+      value: 256
+      objectReference: {fileID: 0}
     - target: {fileID: 341477030778782582, guid: aa84136cef73e584a81e63e4f6b6373d, type: 3}
       propertyPath: m_TagString
       value: Player
@@ -838,6 +842,10 @@ PrefabInstance:
     - target: {fileID: 1734664404363484483, guid: aa84136cef73e584a81e63e4f6b6373d, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 1734664404363484483, guid: aa84136cef73e584a81e63e4f6b6373d, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 1734664404363484483, guid: aa84136cef73e584a81e63e4f6b6373d, type: 3}
       propertyPath: m_TagString

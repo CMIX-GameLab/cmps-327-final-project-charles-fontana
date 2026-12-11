@@ -553,7 +553,40 @@
                     "path": "<Keyboard>/f",
                     "interactions": "",
                     "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "Super Move",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "b82b1f32-a976-4f51-b391-0368a68d8b03",
+                    "path": "<Keyboard>/#(F)",
+                    "interactions": "",
+                    "processors": "",
                     "groups": "",
+                    "action": "Super Move",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "692a939d-d243-47c7-8347-c41e5fbadba3",
+                    "path": "<Keyboard>/f",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Super Move",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "92e77065-1e8a-4ec9-862a-fb48833364af",
+                    "path": "<Mouse>/middleButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
                     "action": "Super Move",
                     "isComposite": false,
                     "isPartOfComposite": false

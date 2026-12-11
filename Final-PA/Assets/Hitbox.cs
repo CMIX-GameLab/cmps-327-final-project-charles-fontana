@@ -22,10 +22,12 @@ public class Hitbox : MonoBehaviour
         {
 
             hits[0].GetComponent<HealthScript>().ApplyDamage(dmg);
-
+            
+            player.SuperMeter += dmg;
+            
             gameObject.SetActive(false);
 
-            player.SuperMeter += dmg;
+            
         }
         else
         {

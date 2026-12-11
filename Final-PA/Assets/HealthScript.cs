@@ -7,6 +7,7 @@ public class HealthScript : MonoBehaviour
     public float stagger = 0;
     public float hitStun = 0;
     public float breakpoint = 8;
+    public bool death = false;
     private Animator anim;
     public PlayerActions player;
 
@@ -27,7 +28,13 @@ public class HealthScript : MonoBehaviour
         {
             hitStun = 0;
         }
+        if (health < 0)
+        {
+            if (stagger <= 0) { death = true; }
+
+        }
     }
+
     public void ApplyDamage(float damage)
     {
         health -= damage;
@@ -45,7 +52,7 @@ public class HealthScript : MonoBehaviour
         if (health < 0)
         {
             anim.SetTrigger("Dead");
-            if (stagger == 0) { gameObject.SetActive(false); } 
+            if (stagger <= 0) { death = true; } 
 
         }
         player.hp = health;

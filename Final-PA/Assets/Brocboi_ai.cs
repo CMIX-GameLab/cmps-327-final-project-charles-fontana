@@ -11,7 +11,7 @@ public class Brocboi_ai : MonoBehaviour
     public float atkSpeed = 2f, speed_of_attack = 8f;
     float timeTillAtk = 3.0f;
     public Transform player = Playermovement.PM.transform;
-    public bool hurt = false;
+    public bool hurt = false, freeze = false, test = false;
     public float radius = 50;
     public LayerMask LayerMask;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -29,6 +29,7 @@ public class Brocboi_ai : MonoBehaviour
     
     void FixedUpdate()
     {
+        if (HealthScript.HS.death) { gameObject.SetActive(false); }
         Collider[] hits = Physics.OverlapSphere(transform.position, radius, LayerMask);
         if (hits.Length > 0)
         {
@@ -40,27 +41,32 @@ public class Brocboi_ai : MonoBehaviour
         {
             if (player != null)
             {
+                test = true;
+                print("player found");
                 if ((transform.position - player.transform.position).magnitude > preferredRange)
                 {
+                    print("move should be true");
+                    
                     anima.SetBool("Moving", true);
 
                     direction = (player.transform.position - transform.position).normalized;
 
-                    transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(direction), rotateSpeed * Time.deltaTime);
+                    transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(Vector3.ProjectOnPlane(player.transform.position - transform.position, Vector3.up)), rotateSpeed * Time.deltaTime);
                 }
                 else
                 {
+                    print("move should be false");
                     anima.SetBool("Moving", false);
 
                     direction = (player.transform.position - transform.position).normalized;
-                    transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(direction), rotateSpeed * Time.deltaTime);
+                    transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(Vector3.ProjectOnPlane(player.transform.position - transform.position, Vector3.up)), rotateSpeed * Time.deltaTime);
 
                 }
                 if ((transform.position - player.transform.position).magnitude <= preferredRange)
                 {
                     timeTillAtk -= Time.deltaTime;
                 }
-                if (timeTillAtk <= 0)
+                if (timeTillAtk <= 0 && !freeze)
                 {
                     anima.SetTrigger("Atk");
                     timeTillAtk = atkSpeed;
@@ -69,7 +75,7 @@ public class Brocboi_ai : MonoBehaviour
             else
             {
                 //player = Playermovement.PM.transform;
-
+                print("no player for broc_AI");
             }
             
         }

@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class PlayerActions : MonoBehaviour
 {
@@ -16,6 +17,8 @@ public class PlayerActions : MonoBehaviour
     public static PlayerActions PA;
     public float SuperMeter = 0, hp = 100, maxHp = 100;
     public int superAttack = 0;
+    public LayerMask mask;
+
 
     Rigidbody rb;
     InputAction moveAction, jumpAction, lightAtk, heavyAtk, superAtk, dashAction;
@@ -96,15 +99,16 @@ public class PlayerActions : MonoBehaviour
         
         if (super)
         {
-            if (SuperMeter > 100)
-            {
+            //if (SuperMeter > 100)
+            //{
                 //SuperMeter -= 100;
                 //anim.SetTrigger("Super Duper Super");
-            }
-            else if (SuperMeter > 75)
+            //}
+            if (SuperMeter > 35)
             {
-                SuperMeter -= 75;
+                SuperMeter -= 35;
                 anim.SetTrigger("Duper Super");
+                
             }
             else if (SuperMeter > 50)
             {
@@ -140,5 +144,28 @@ public class PlayerActions : MonoBehaviour
             hitbox.SetActive (false);
         }
     }
-    
+    void StopTime()
+    {
+        Collider[] hits = Physics.OverlapSphere(transform.position, 50, mask);
+
+        if (hits.Length > 0)
+        {
+            
+            hits[0].GetComponent<Melee_Move>().freeze = true;
+            hits[0].GetComponent<Brocboi_ai>().freeze = true;
+   
+        }
+    }
+    void ResumeTime()
+    {
+        Collider[] hits = Physics.OverlapSphere(transform.position, 50, mask);
+
+        if (hits.Length > 0)
+        {
+
+            hits[0].GetComponent<Melee_Move>().freeze = false;
+            hits[0].GetComponent<Brocboi_ai>().freeze = false;
+
+        }
+    }
 }

@@ -14,8 +14,9 @@ public class Camera_Swap : MonoBehaviour
 
     public void NormalView()
     {
-        Cinematic.enabled = false;
         Normal.enabled = true;
+        Cinematic.enabled = false;
+        
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void SuperMove()
