@@ -10,6 +10,7 @@ public class HealthScript : MonoBehaviour
     public bool death = false;
     private Animator anim;
     public PlayerActions player;
+    public Melee_Move enem;
 
 
     public void Start()
@@ -28,9 +29,9 @@ public class HealthScript : MonoBehaviour
         {
             hitStun = 0;
         }
-        if (health < 0)
+        if (health <= 0)
         {
-            if (stagger <= 0) { death = true; }
+            if (stagger <= 0) { death = true; if (enem != null) enem.dead = true; }
 
         }
     }
@@ -52,7 +53,9 @@ public class HealthScript : MonoBehaviour
         if (health < 0)
         {
             anim.SetTrigger("Dead");
-            if (stagger <= 0) { death = true; } 
+            if(enem != null)
+            enem.freeze = true;
+            if (stagger <= 0) { death = true; if (enem != null) enem.dead = true; } 
 
         }
         player.hp = health;
